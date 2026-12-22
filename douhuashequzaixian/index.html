@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆花社区在线_邻里生活平台_社区团购与互助</title>
+<meta name="description" content="豆花社区在线是面向城市社区的邻里生活平台，提供社区团购、互助问答、活动报名与便民服务，让邻里沟通更简单、生活更便利。">
+<meta name="keywords" content="豆花社区在线,邻里生活平台,社区团购,邻里互助,社区活动,便民服务">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f8b6a;
+  --brand-dark:#0a6b51;
+  --brand-light:#e6f5f0;
+  --accent:#e8843c;
+  --accent-soft:#fdf0e6;
+  --ink:#1d2b2a;
+  --ink-soft:#4a5b59;
+  --line:#dbe6e3;
+  --bg:#f7fbfa;
+  --card:#ffffff;
+  --shadow:0 8px 24px rgba(15,139,106,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.6vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;flex-wrap:wrap;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.2rem;color:var(--brand-dark);letter-spacing:.5px;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#7fd7bd,var(--brand));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+  box-shadow:var(--shadow);
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .8rem;
+  font-size:.95rem;cursor:pointer;
+}
+nav.main-nav ul{
+  list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:10px;
+  color:var(--ink-soft);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{
+  background:var(--brand-light);color:var(--brand-dark);text-decoration:none;
+}
+.nav-actions{display:flex;align-items:center;gap:.5rem;}
+.search-box{
+  display:flex;align-items:center;gap:.35rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .7rem;box-shadow:inset 0 0 0 1px transparent;
+  transition:border-color .2s, box-shadow .2s;
+}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,139,106,.15);}
+.search-box input{
+  border:none;background:transparent;outline:none;width:9.5rem;
+  font-size:.9rem;color:var(--ink);font-family:inherit;
+}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.25rem .7rem;font-size:.82rem;cursor:pointer;font-weight:600;
+  transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-dark);}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  padding:.7rem 1.35rem;border-radius:999px;font-size:.95rem;
+  transition:transform .18s, box-shadow .18s, background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand-dark);border:1.5px solid var(--brand);}
+.btn-ghost:hover{background:var(--brand-light);transform:translateY(-2px);text-decoration:none;}
+.btn-accent{background:var(--accent);color:#fff;}
+.btn-accent:hover{background:#cf6f2c;transform:translateY(-2px);}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#e6f5f0 0%,#f7fbfa 45%,#fdf0e6 100%);
+  padding:clamp(2.5rem,6vw,4.5rem) 0;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.2rem);
+  align-items:center;
+}
+.eyebrow{
+  display:inline-block;background:#fff;color:var(--brand-dark);
+  border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .9rem;font-size:.82rem;font-weight:700;margin-bottom:1rem;
+  box-shadow:var(--shadow);
+}
+h1{
+  font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.22;
+  margin:0 0 1rem;letter-spacing:-.5px;
+}
+h1 .hl{color:var(--brand);}
+.hero p.lead{color:var(--ink-soft);font-size:1.05rem;max-width:38rem;margin:0 0 1.6rem;}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap;}
+.hero-stats div{min-width:6.5rem;}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2;}
+.hero-stats span{font-size:.85rem;color:var(--ink-soft);}
+.hero-media{border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(15,139,106,.18);}
+.hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.2rem) 0;}
+.section-head{max-width:46rem;margin-bottom:clamp(1.5rem,3vw,2.4rem);}
+.section-head .kicker{
+  color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:2px;
+  text-transform:uppercase;margin:0 0 .4rem;
+}
+h2{font-size:clamp(1.4rem,3vw,2.05rem);margin:0 0 .6rem;line-height:1.3;}
+.section-head p{color:var(--ink-soft);margin:0;}
+
+/* feature cards */
+.grid{display:grid;gap:clamp(1rem,2.5vw,1.6rem);}
+.cols-3{grid-template-columns:repeat(3,1fr);}
+.cols-2{grid-template-columns:repeat(2,1fr);}
+.cols-4{grid-template-columns:repeat(4,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);
+  border-color:var(--brand);
+  box-shadow:0 16px 36px rgba(15,139,106,.16);
+}
+.card h3{margin:.2rem 0 .5rem;font-size:1.15rem;}
+.card p{color:var(--ink-soft);margin:0 0 1rem;font-size:.95rem;flex:1;}
+.icon-pill{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.2rem;font-weight:800;
+  margin-bottom:.6rem;
+}
+.icon-pill.accent{background:var(--accent-soft);color:#b95f1e;}
+
+/* filter tabs */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem 1rem;font-size:.9rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* topic cards */
+.topic{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s, box-shadow .22s;
+}
+.topic:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(15,139,106,.16);}
+.topic img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.topic-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1;}
+.tagline{font-size:.78rem;color:var(--accent);font-weight:800;letter-spacing:1px;margin-bottom:.3rem;}
+.topic h3{font-size:1.08rem;margin:0 0 .5rem;line-height:1.45;}
+.topic p{color:var(--ink-soft);font-size:.93rem;margin:0 0 1rem;flex:1;}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.85rem;color:var(--ink-soft);}
+.actions{display:flex;gap:.5rem;align-items:center;}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.28rem .72rem;font-size:.82rem;font-weight:600;
+  cursor:pointer;font-family:inherit;display:inline-flex;gap:.3rem;align-items:center;
+  transition:all .2s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light);}
+.act.liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.act.saved{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* split section */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.split-media img{border-radius:20px;box-shadow:0 18px 40px rgba(15,139,106,.16);aspect-ratio:5/4;object-fit:cover;}
+.check-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.85rem;}
+.check-list li{display:flex;gap:.7rem;align-items:flex-start;color:var(--ink-soft);}
+.check-list li::before{
+  content:"✓";flex:0 0 24px;height:24px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;
+  font-size:.8rem;font-weight:800;margin-top:.2rem;
+}
+
+/* timeline */
+.timeline{display:grid;gap:1rem;counter-reset:step;}
+.step{
+  display:grid;grid-template-columns:56px 1fr;gap:1rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.4rem;box-shadow:var(--shadow);
+  transition:transform .2s, border-color .2s;
+}
+.step:hover{transform:translateX(4px);border-color:var(--brand);}
+.step-num{
+  width:44px;height:44px;border-radius:12px;background:var(--brand-light);
+  color:var(--brand-dark);display:grid;place-items:center;font-weight:800;font-size:1.05rem;
+}
+.step h3{margin:.15rem 0 .35rem;font-size:1.05rem;}
+.step p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+/* faq */
+.faq-list{display:grid;gap:.75rem;max-width:56rem;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;transition:border-color .2s, box-shadow .2s;
+}
+.faq-item.open{border-color:var(--brand);box-shadow:var(--shadow);}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;cursor:pointer;
+  font-family:inherit;font-size:1rem;font-weight:700;color:var(--ink);
+  padding:1.05rem 1.3rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .ind{color:var(--brand);font-size:1.2rem;line-height:1;transition:transform .25s;}
+.faq-item.open .ind{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  color:var(--ink-soft);font-size:.94rem;
+}
+.faq-a .inner{padding:0 1.3rem 1.15rem;}
+
+/* about / stats band */
+.band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 60%,#23a67e);
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;
+  box-shadow:0 20px 44px rgba(10,107,81,.28);
+}
+.band .stat strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;}
+.band .stat span{font-size:.9rem;opacity:.9;}
+
+/* form / join */
+.join-box{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow);
+}
+.join-form{display:grid;grid-template-columns:1fr 1fr auto;gap:.8rem;align-items:end;}
+.field{display:flex;flex-direction:column;gap:.3rem;}
+.field label{font-size:.85rem;font-weight:700;color:var(--ink-soft);}
+.field input,.field select{
+  font-family:inherit;font-size:.95rem;padding:.62rem .8rem;border-radius:10px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  transition:border-color .2s, box-shadow .2s;
+}
+.field input:focus,.field select:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,139,106,.16);
+}
+.form-msg{margin:.9rem 0 0;font-size:.9rem;color:var(--brand-dark);font-weight:600;min-height:1.2em;}
+
+/* footer */
+footer.site{
+  background:#0d2a25;color:#cfe5df;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;
+  margin-top:2rem;
+}
+footer.site a{color:#a9d9cd;}
+footer.site a:hover{color:#fff;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.foot-brand .logo{color:#fff;}
+.foot-brand p{font-size:.9rem;color:#9dc4ba;margin:.8rem 0 0;max-width:22rem;}
+.foot-col h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.5px;}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.9rem;}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fb6ac;
+}
+
+/* toast + modal + backtotop */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#0d2a25;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .25s, transform .25s;z-index:200;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(13,42,37,.55);display:none;
+  place-items:center;padding:1rem;z-index:210;
+}
+.modal-backdrop.show{display:grid;}
+.modal{
+  background:#fff;border-radius:18px;padding:1.7rem;max-width:32rem;width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .6rem;font-size:1.2rem;}
+.modal p{color:var(--ink-soft);font-size:.94rem;margin:0 0 1rem;}
+.modal-close{
+  float:right;border:none;background:var(--brand-light);color:var(--brand-dark);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800;font-size:1rem;
+}
+.modal-close:hover{background:var(--brand);color:#fff;}
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+  z-index:150;font-weight:800;
+}
+#backTop.show{opacity:1;pointer-events:auto;}
+#backTop:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+.empty-hint{
+  grid-column:1/-1;text-align:center;color:var(--ink-soft);
+  padding:2rem;border:1px dashed var(--line);border-radius:14px;background:#fff;
+}
+
+/* responsive */
+@media (max-width:1024px){
+  .cols-4{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-media{order:-1;}
+  .split{grid-template-columns:1fr;}
+  .band{grid-template-columns:repeat(2,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .cols-3{grid-template-columns:1fr;}
+  .cols-2{grid-template-columns:1fr;}
+  .nav-toggle{display:inline-block;}
+  nav.main-nav{
+    flex-basis:100%;max-height:0;overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  nav.main-nav.open{max-height:26rem;}
+  nav.main-nav ul{flex-direction:column;padding:.6rem 0 .9rem;gap:.15rem;}
+  nav.main-nav a{padding:.6rem .8rem;}
+  .nav-actions{order:3;flex-basis:100%;justify-content:space-between;}
+  .search-box{flex:1;}
+  .search-box input{width:100%;}
+  .join-form{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .step{grid-template-columns:44px 1fr;}
+}
+@media (max-width:480px){
+  .band{grid-template-columns:1fr;}
+  .hero-stats{gap:1.2rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-bar">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true">豆</span>
+        <span>豆花社区在线</span>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#home">首页</a></li>
+          <li><a href="#services">社区服务</a></li>
+          <li><a href="#topics">邻里话题</a></li>
+          <li><a href="#how">参与方式</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">加入我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <form class="search-box" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="搜索话题或服务" aria-label="搜索社区话题与服务">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">邻里互助 · 社区团购 · 便民服务</span>
+        <h1>豆花社区在线，让<span class="hl">邻里生活</span>更近一步</h1>
+        <p class="lead">
+          豆花社区在线是一个扎根城市社区的邻里生活平台。我们把社区团购、邻里互助、活动召集和便民服务整合在同一个入口，让住户不必在多个群聊里反复翻找信息，也让身边的热心邻居更容易被看见。无论你想拼一份新鲜的产地食材，还是想把闲置物品送给更需要的人，或是组织一次周末楼栋相聚，都可以在这里完成。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#join">免费加入社区</a>
+          <a class="btn btn-ghost" href="#services">看看有哪些服务</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1,280+</strong><span>合作社区与小区</span></div>
+          <div><strong>32.6万</strong><span>注册邻里用户</span></div>
+          <div><strong>98.2%</strong><span>团购履约满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=70" alt="豆花社区在线平台上的社区居民在小区广场交流与团购取货" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Community Services</p>
+        <h2>豆花社区在线提供的四类核心服务</h2>
+        <p>平台围绕社区日常生活的高频需求搭建服务模块，每一项都对应真实的邻里场景：买菜、找人、办事、相聚。服务由社区站长与平台共同维护，信息在发布前经过基本核验。</p>
+      </div>
+
+      <div class="grid cols-4">
+        <article class="card">
+          <div class="icon-pill" aria-hidden="true">菜</div>
+          <h3>社区团购</h3>
+          <p>每日更新生鲜、米面粮油与日用小超市价，支持按小区成团、当日下单次日到货，团长统一分拣并通知取货，减少重复跑超市的时间成本。</p>
+          <a class="btn btn-ghost" href="#topics">查看团购话题</a>
+        </article>
+        <article class="card">
+          <div class="icon-pill accent" aria-hidden="true">帮</div>
+          <h3>邻里互助</h3>
+          <p>搬家搭把手、代收快递、老人陪诊、宠物临时代喂、工具借用，都可以在互助板块发布需求。平台提供实名社区认证与信用标注，降低陌生人之间的沟通成本。</p>
+          <a class="btn btn-ghost" href="#topics">查看互助话题</a>
+        </article>
+        <article class="card">
+          <div class="icon-pill" aria-hidden="true">聚</div>
+          <h3>社区活动</h3>
+          <p>亲子手工、楼道清洁日、跳蚤市集、银发健康讲座、周末慢跑，活动由居民发起、社区站长协助组织，在线报名、人数与时间一目了然。</p>
+          <a class="btn btn-ghost" href="#topics">查看活动话题</a>
+        </article>
+        <article class="card">
+          <div class="icon-pill accent" aria-hidden="true">务</div>
+          <h3>便民信息</h3>
+          <p>停水停电通知、物业报修指引、快递驿站营业时间、周边维修与开锁师傅名录，信息集中呈现，重要通知可设置提醒，避免错过关键时间节点。</p>
+          <a class="btn btn-ghost" href="#topics">查看便民话题</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPICS -->
+  <section id="topics" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Neighborhood Topics</p>
+        <h2>正在发生的邻里话题</h2>
+        <p>以下内容由各社区站长与居民共同发布。你可以按分类筛选，也可以使用页面顶部的搜索框快速定位。点击卡片上的按钮即可点赞或收藏，状态会即时反馈。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="话题分类筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="团购" aria-pressed="false">社区团购</button>
+        <button class="chip" data-filter="互助" aria-pressed="false">邻里互助</button>
+        <button class="chip" data-filter="活动" aria-pressed="false">社区活动</button>
+        <button class="chip" data-filter="便民" aria-pressed="false">便民信息</button>
+      </div>
+
+      <div class="grid cols-3" id="topicGrid">
+
+        <article class="topic" data-tags="团购">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线社区团购的生鲜蔬菜分拣现场" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">社区团购</p>
+            <h3>冬季根茎蔬菜拼单开启，社区团购当日成团</h3>
+            <p>本周起，多个合作小区同步开启根茎类蔬菜拼单。品类以红薯、山药、土豆、白萝卜为主，产地直发，减少中转环节。站长负责到货分拣，居民按通知时间到场取货即可。拼单量达到小区起订线后自动确认，未成团款项原路退回。</p>
+            <div class="meta">
+              <span>10月28日 · 社区站长发布</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="128">👍 <b>128</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="互助">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线邻里互助中志愿者帮助老人提拿物品" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">邻里互助</p>
+            <h3>独居老人代取药品互助需求对接完成</h3>
+            <p>一位住在七号楼的独居老人需要定期到社区卫生服务站取药，因行动不便长期困扰。邻居在互助板块发布需求后，同一楼栋两位居民主动接单，形成轮流代取的小组。平台记录服务时长并沉淀社区信用分，为后续互助提供参考。</p>
+            <div class="meta">
+              <span>10月26日 · 邻里互助组</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="96">👍 <b>96</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="活动">
+          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线组织的周末社区亲子手工活动现场" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">社区活动</p>
+            <h3>周末跳蚤市集报名开放，三十个摊位等你来</h3>
+            <p>本月社区跳蚤市集在中心广场举行，居民可申请免费摊位处理闲置书籍、衣物与玩具。现场设置儿童交换角与旧物修补小站，鼓励以物换物。摊位名额有限，报名后按先到先得原则确认，活动期间提供饮用水与基础医疗包。</p>
+            <div class="meta">
+              <span>10月24日 · 活动组委会</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="142">👍 <b>142</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="便民">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线发布的社区便民通知与物业沟通信息" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">便民信息</p>
+            <h3>供水管道检修通知已推送至各栋楼单元群</h3>
+            <p>本周四上午八点至下午两点，部分楼栋将进行供水管道例行检修，期间暂停供水。物业已通过豆花社区在线同步推送通知，并开放临时取水点。建议居民提前储水，家中养宠或需要多频次用水的住户可提前做安排。</p>
+            <div class="meta">
+              <span>10月23日 · 物业服务中心</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="61">👍 <b>61</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="团购">
+          <img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线团购合作的农场当日新鲜果蔬采收" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">社区团购</p>
+            <h3>果园直采柑橘到货，社区团购冷链配送试运行</h3>
+            <p>与近郊果园签订的直采协议正式执行，柑橘在采摘后完成分级与预冷，再按小区合并配送。平台上线冷链轨迹查询，居民可在订单页看到运输节点。试运行期间，如遇品相问题可当场拍照登记，由站长统一处理补发或退款。</p>
+            <div class="meta">
+              <span>10月21日 · 供应链团队</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="174">👍 <b>174</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="互助">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线邻里借还工具与共享物品的登记场景" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">邻里互助</p>
+            <h3>共享工具箱上线，电钻梯子可免费借用</h3>
+            <p>社区共享工具箱完成第一批物品登记，包含电钻、水平仪、人字梯、螺丝套装与雨伞等常用工具。居民通过互助板块预约借用时段，归还时由值班志愿者核验。共享机制有效减少单次购买造成的浪费，也让新搬来的邻居更快融入社区。</p>
+            <div class="meta">
+              <span>10月19日 · 志愿者团队</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="118">👍 <b>118</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="活动">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线组织的清晨社区慢跑活动人群" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">社区活动</p>
+            <h3>清晨慢跑小组扩员，固定路线与配速公布</h3>
+            <p>慢跑小组每周三次固定集合，路线围绕社区外围绿道，全程约四公里，设计有快走与慢跑两个小组。报名时会提示基础健康注意事项，活动不设名次与竞争。参与者反馈，这一类活动让邻里关系从线上延伸到线下，也让固守室内的人有了出门的理由。</p>
+            <div class="meta">
+              <span>10月17日 · 运动兴趣组</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="88">👍 <b>88</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="便民">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线便民服务中的快递驿站取件与咨询场景" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">便民信息</p>
+            <h3>小区快递驿站延长营业时间，错峰取件指南</h3>
+            <p>为应对晚间取件高峰，快递驿站将营业时间调整至晚上九点，并在平台公布每日各时段客流情况。居民可参考错峰提示前往，减少排队等待。驿站同时开放代收预约与无接触自提柜编号查询，方便上班族下班后顺路取件。</p>
+            <div class="meta">
+              <span>10月15日 · 生活服务组</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="73">👍 <b>73</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tags="活动 互助">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=70" alt="豆花社区在线银发健康讲座上老人认真听讲" loading="lazy">
+          <div class="topic-body">
+            <p class="tagline">社区活动</p>
+            <h3>银发健康讲堂开讲，主题聚焦冬季居家安全</h3>
+            <p>本场讲堂由社区卫生服务站医师主讲，内容围绕冬季取暖安全、防滑扶手安装与常用药存放展开。现场提供血压测量与用药咨询，并发放图示版居家安全自查表。活动同步在平台开放线上提问，未能到场的居民可在评论区留言，由讲师集中回复。</p>
+            <div class="meta">
+              <span>10月12日 · 银发关怀计划</span>
+              <div class="actions">
+                <button class="act like-btn" data-base="105">👍 <b>105</b></button>
+                <button class="act save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty-hint" id="emptyHint" hidden>没有找到匹配的话题，换一个关键词试试吧。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How It Works</p>
+        <h2>在豆花社区在线参与邻里生活的四个步骤</h2>
+        <p>平台把复杂流程压缩为四个动作，新居民也能在几分钟内上手。所有操作都可以在手机浏览器中完成，无需安装额外软件。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>选择你的社区</h3>
+            <p>输入小区名称或通过定位匹配所在社区，系统会展示该社区已开通的服务范围与在任站长信息。若你的小区暂未开通，可提交开通申请，平台会联系所在片区评估。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>完成邻里身份认证</h3>
+            <p>通过楼栋号与基本资料完成社区身份核验，认证后可使用互助发布、团购下单与活动报名功能。认证信息只在必要范围内使用，对同社区其他成员仅展示昵称与楼栋范围。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>订阅你关心的话题</h3>
+            <p>按社区团购、邻里互助、社区活动、便民信息四类订阅内容。订阅后可接收更新提醒，重要通知支持二次提醒设置，避免因消息过多而被淹没。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>参与、反馈与共建</h3>
+            <p>下单、接单、报名之后，你可以在话题下留言、点赞或收藏，也可以在结束后提交体验反馈。反馈会进入站长与平台的服务改进清单，成为下一轮优化的依据。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA BAND -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="band" role="group" aria-label="平台数据概览">
+        <div class="stat"><strong>1,280+</strong><span>已开通服务的社区与小区</span></div>
+        <div class="stat"><strong>4,600</strong><span>在任社区站长与志愿者</span></div>
+        <div class="stat"><strong>32.6万</strong><span>注册邻里用户数</span></div>
+        <div class="stat"><strong>98.2%</strong><span>团购订单履约满意度</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap split">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=70" alt="豆花社区在线社区站长在服务站处理邻里事务" loading="lazy">
+      </div>
+      <div>
+        <p class="kicker">Why Douhua</p>
+        <h2>为什么居民愿意长期留在豆花社区在线</h2>
+        <p>社区类产品的难点不在于功能数量，而在于信息能否被正确的人及时看到。豆花社区在线把社区边界、身份核验与信息分类作为底层设计，让每一条内容都有明确的归属社区和明确的责任人。</p>
+        <ul class="check-list">
+          <li>社区边界清晰：内容按小区与楼栋归集，通知不会发错小区，讨论也更有针对性。</li>
+          <li>站长负责制：每个社区有明确的站长与后备志愿者，问题有人接、有回复时限。</li>
+          <li>信息分层推送：日常闲聊、活动报名与紧急通知分开发布，紧急事项支持强提醒。</li>
+          <li>信用与反馈闭环：互助服务沉淀社区信用分，服务结束后可评价，异常情况可提交反馈。</li>
+          <li>轻量易用：网页端即开即用，适配手机小屏与大屏设备，老人也能在指导下完成操作。</li>
+        </ul>
+        <p style="margin-top:1.4rem;">
+          <a class="btn btn-primary" href="#join">成为本社区的一员</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>关于豆花社区在线的常见问题</h2>
+        <p>以下问题来自注册与使用过程中的高频咨询，点击问题即可展开查看答复。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">豆花社区在线是收费平台吗？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><div class="inner">社区注册、话题浏览、互助发布与活动报名均为免费。社区团购部分按商品价格结算，平台不额外收取会员费。若你愿意成为站长或志愿者，平台提供基础培训和运营支持。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我的小区还没有开通，怎么办？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><div class="inner">可以在加入入口提交开通申请，填写小区名称、所在片区与期望开通的服务类型。平台会结合该片区已有的社区密度与居民意向进行评估，通常会在数个工作日内给出答复。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">邻里互助出现纠纷如何处理？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><div class="inner">每条互助需求与承接记录都会留存，服务完成后双方可互评。若发生争议，可提交反馈并附上相关记录，由社区站长先做协调；协调不成的，平台客服介入并给出处理意见。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">团购商品到货后发现质量问题怎么办？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><div class="inner">建议在取货当场开箱检查，如有品相或数量问题，拍照后联系站长登记。平台按情况提供补发或退款。生鲜类商品的反馈建议在到货当日提出，以便追溯环节减少损失。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我的个人信息会被其他居民看到吗？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><div class="inner">社区内展示的是昵称与楼栋范围，不会公开门牌号码与联系方式。当发布互助需求时，你可以自行选择是否提供联系方式，并可在事项完成后随时关闭。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何申请成为社区站长？<span class="ind" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><div class="inner">站长需要具备一定的时间投入意愿与沟通能力，主要负责内容维护、团购分拣协调与邻里事务对接。可在加入表单中选择意向角色，平台会安排一次线上沟通，确认后再开通相应权限。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Join Us</p>
+        <h2>加入豆花社区在线，让身边的邻居变得可依靠</h2>
+        <p>填写以下信息即可接收所在片区开通通知。我们不会将你的信息用于与社区服务无关的用途，你也可以随时申请取消订阅。</p>
+      </div>
+
+      <div class="join-box">
+        <form class="join-form" id="joinForm" novalidate>
+          <div class="field">
+            <label for="jName">称呼</label>
+            <input type="text" id="jName" name="name" placeholder="请输入您的称呼" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="jCommunity">所在小区</label>
+            <input type="text" id="jCommunity" name="community" placeholder="例如：翠湖花园" required>
+          </div>
+          <div class="field">
+            <label for="jRole">意向角色</label>
+            <select id="jRole" name="role">
+              <option value="居民">普通居民</option>
+              <option value="志愿者">邻里志愿者</option>
+              <option value="站长">社区站长</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1/-1;">
+            <label for="jPhone">手机号（用于接收开通通知）</label>
+            <input type="tel" id="jPhone" name="phone" placeholder="请输入11位手机号" autocomplete="tel" required>
+          </div>
+          <div style="grid-column:1/-1;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;">
+            <button type="submit" class="btn btn-primary">提交加入申请</button>
+            <button type="button" class="btn btn-ghost" id="shareBtn">分享给邻居</button>
+            <button type="button" class="btn btn-accent" id="copyBtn">复制本页链接</button>
+          </div>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="logo-mark" aria-hidden="true">豆</span><span>豆花社区在线</span></div>
+        <p>豆花社区在线，专注社区团购、邻里互助、活动组织与便民信息的邻里生活平台，让同一栋楼里的人真正熟起来。</p>
+      </div>
+      <div class="foot-col">
+        <h4>平台服务</h4>
+        <ul>
+          <li><a href="#services">社区团购</a></li>
+          <li><a href="#services">邻里互助</a></li>
+          <li><a href="#services">社区活动</a></li>
+          <li><a href="#services">便民信息</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>了解我们</h4>
+        <ul>
+          <li><a href="#how">参与方式</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#topics">邻里话题</a></li>
+          <li><a href="#join">站长招募</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>联系与支持</h4>
+        <ul>
+          <li><a href="#join">开通社区申请</a></li>
+          <li><a href="#join">意见反馈入口</a></li>
+          <li><a href="#faq">使用帮助</a></li>
+          <li><a href="#home">返回页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 豆花社区在线 · 邻里生活服务平台</span>
+      <span>社区团购 · 邻里互助 · 便民服务</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="backTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容已准备就绪。</p>
+    <button class="btn btn-primary" id="modalOk">我知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "豆花社区在线",
+  "url": "https://www.douhua-community.cn/",
+  "description": "豆花社区在线是面向城市社区的邻里生活平台，提供社区团购、邻里互助、社区活动与便民服务。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "豆花社区在线",
+    "description": "邻里生活服务平台，覆盖社区团购、邻里互助、社区活动与便民信息服务。"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.douhua-community.cn/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 话题筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var topics = Array.prototype.slice.call(document.querySelectorAll('#topicGrid .topic'));
+  var emptyHint = document.getElementById('emptyHint');
+  var activeFilter = 'all';
+  var keyword = '';
+
+  function applyFilters(){
+    var visible = 0;
+    topics.forEach(function(t){
+      var tags = (t.getAttribute('data-tags') || '');
+      var matchTag = (activeFilter === 'all') || tags.indexOf(activeFilter) > -1;
+      var text = (t.textContent || '') + ' ' + tags;
+      var matchKey = !keyword || text.indexOf(keyword) > -1;
+      var show = matchTag && matchKey;
+      t.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    emptyHint.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    keyword = searchInput.value.trim();
+    applyFilters();
+    var targets = document.getElementById('topics');
+    if (targets) targets.scrollIntoView({behavior:'smooth', block:'start'});
+    toast(keyword ? ('已筛选“' + keyword + '”相关内容') : '已显示全部话题');
+  });
+  searchInput.addEventListener('input', function(){
+    keyword = searchInput.value.trim();
+    applyFilters();
+  });
+
+  /* 点赞 / 收藏 */
+  document.getElementById('topicGrid').addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if (likeBtn){
+      var b = likeBtn.querySelector('b');
+      var base = parseInt(likeBtn.getAttribute('data-base'), 10) || 0;
+      var liked = likeBtn.classList.toggle('liked');
+      b.textContent = liked ? (base + 1) : base;
+      toast(liked ? '已点赞这条邻里动态' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if (saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已收藏到我的邻里清单' : '已取消收藏');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        if (other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          other.querySelector('.faq-a').style.maxHeight = '0px';
+        }
+      });
+      if (open){
+        item.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        panel.style.maxHeight = '0px';
+      } else {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 加入表单 */
+  var joinForm = document.getElementById('joinForm');
+  var formMsg = document.getElementById('formMsg');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('jName').value.trim();
+    var community = document.getElementById('jCommunity').value.trim();
+    var phone = document.getElementById('jPhone').value.trim();
+    if (!name || !community){
+      formMsg.textContent = '请填写称呼与所在小区，方便我们对接开通信息。';
+      formMsg.style.color = '#b95f1e';
+      return;
+    }
+    if (!/^1\d{10}$/.test(phone)){
+      formMsg.textContent = '手机号格式似乎不正确，请填写11位数字。';
+      formMsg.style.color = '#b95f1e';
+      return;
+    }
+    formMsg.style.color = '';
+    formMsg.textContent = name + '，已收到你在「' + community + '」的加入申请，开通后将第一时间通知你。';
+    joinForm.reset();
+    toast('加入申请已提交，感谢信任');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('链接已复制，可以发给邻居啦'); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示弹窗 */
+  var modal = document.getElementById('modal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modal.classList.add('show');
+    document.getElementById('modalOk').focus();
+  }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    openModal('分享给邻居', '你可以在微信群或朋友圈分享“豆花社区在线”的地址，让同小区的邻居一起加入社区团购、邻里互助与活动报名。');
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
